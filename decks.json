@@ -1,0 +1,28 @@
+{
+  "title": "英语学习",
+  "subtitle": "选择一个词表或播客开始学习",
+  "decks": [
+    {
+      "id": "dhh501",
+      "title": "DHH 播客 #501",
+      "subtitle": "Lex Fridman × DHH · 播客原声例句 · 生词与短语",
+      "path": "dhh501/",
+      "key": "dhh501_web",
+      "count": 709,
+      "unit": "张",
+      "kind": "播客",
+      "color": "#c0392b"
+    },
+    {
+      "id": "mywords",
+      "title": "我的生词表",
+      "subtitle": "NGSL 词频 1350 之后不认识的词 · 多义词多条例句",
+      "path": "mywords/",
+      "key": "mywords_web",
+      "count": 804,
+      "unit": "词",
+      "kind": "词表",
+      "color": "#1f6feb"
+    }
+  ]
+}
