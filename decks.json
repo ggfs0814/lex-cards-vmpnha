@@ -23,6 +23,17 @@
       "unit": "词",
       "kind": "词表",
       "color": "#1f6feb"
+    },
+    {
+      "id": "lex507",
+      "title": "Anthropic 播客 #507",
+      "subtitle": "Lex Fridman × Boris Cherny & Katelyn Lesse · Claude Code 与 AI 编程未来",
+      "path": "lex507/",
+      "key": "lex507_web",
+      "count": 311,
+      "unit": "张",
+      "kind": "播客",
+      "color": "#7c3aed"
     }
   ]
 }
