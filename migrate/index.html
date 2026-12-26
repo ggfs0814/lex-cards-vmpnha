@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>迁移学习进度 · 词屿</title>
+<style>
+  body{margin:0;background:#f6f8f3;font:16px/1.7 -apple-system,"PingFang SC",sans-serif;color:#173b33}
+  main{margin:8vh auto;padding:24px;width:min(82%,440px);background:white;border-radius:22px}
+  h1{font-size:23px;margin-top:0}p{color:#586f68}li{margin:10px 0}
+  button,a{display:block;text-align:center;color:#1b5949;font:inherit;cursor:pointer;text-decoration:none;padding:12px 0;width:100%;background:none;border:none}
+  #transfer{background:#175948;color:white;border-radius:14px}
+  [hidden]{display:none}
+</style>
+<main>
+  <h1>迁移到词屿</h1>
+  <p id="message">进度只在这台设备的浏览器内传递。旧站记录会保留，新站会在你确认后合并。</p>
+  <ul id="list"></ul>
+  <button id="transfer" hidden>前往词屿并导入</button>
+  <button id="download" hidden>下载进度备份</button>
+  <a href="https://words.treeshengwan.com/">打开学习首页</a>
+</main>
+<script>
+const ids = {lex507:'Anthropic #507',dhh501:'DHH #501',mywords:'我的生词表'}
+const states = {}
+const $ = id => document.getElementById(id)
+for (const [id,title] of Object.entries(ids)) {
+  const raw = localStorage.getItem(id+'_web')
+  if (!raw) continue
+  const record = JSON.parse(raw)
+  states[id] = record
+  const li = document.createElement('li')
+  li.textContent = title + ' · 已掌握 ' + Object.keys(record.m || {}).length + ' 张'
+  $('list').append(li)
+}
+if (Object.keys(states).length) {
+  const json = JSON.stringify({version:1,last:localStorage.getItem('lexhub_last'),states})
+  $('transfer').hidden = $('download').hidden = false
+  $('transfer').onclick = () => {
+    const fragment = btoa(Array.from(new TextEncoder().encode(json), v => String.fromCharCode(v)).join(''))
+    location.href = 'https://words.treeshengwan.com/#import=' + fragment
+  }
+  $('download').onclick = () => {
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([json],{type:'application/json'}))
+    a.download = 'words-progress.json'
+    a.click()
+  }
+} else {
+  $('message').textContent = '这个浏览器中没有旧站进度。请用原来学习的浏览器打开此页。如果以前从主屏幕图标学习，请从旧图标打开旧站的迁移入口。'
+}
+</script>
+</html>
