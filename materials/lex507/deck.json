@@ -8660,5 +8660,11 @@
       ],
       "audio": "p58_h.mp3"
     }
+  ],
+  "notes": [
+    {
+      "title": "Lex Fridman Podcast · #507",
+      "text": "Boris Cherny 和 Katelyn Lesse 谈 Claude Code、AI 智能体和编程的未来。\n\n听第一条例句时留意 prompt it。这里的 prompt 是动词，意思是给模型下指令。试着把它和名词用法 write a prompt 放在一起记。"
+    }
   ]
 }
